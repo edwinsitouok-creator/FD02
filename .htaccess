@@ -1,0 +1,16 @@
+Options -Indexes
+DirectoryIndex index.html
+
+RewriteEngine On
+
+# Never serve internal folders
+RewriteRule ^(db|tests|\.git)(/|$) - [F,L]
+RewriteRule ^api/(lib/|bootstrap\.php) - [F,L]
+
+# Clean API URLs: /api/places, /api/estimate, /api/reports
+RewriteRule ^api/(places|estimate|reports)/?$ api/$1.php [L,QSA]
+
+# Never serve secret / git files
+<FilesMatch "^\.(env|git)">
+    Require all denied
+</FilesMatch>
